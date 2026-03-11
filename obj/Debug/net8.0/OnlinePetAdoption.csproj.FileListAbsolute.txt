@@ -1,0 +1,9 @@
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.csproj.AssemblyReference.cache
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\rpswa.dswa.cache.json
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.GeneratedMSBuildEditorConfig.editorconfig
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.AssemblyInfoInputs.cache
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.AssemblyInfo.cs
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.csproj.CoreCompileInputs.cache
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.MvcApplicationPartsAssemblyInfo.cache
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.RazorAssemblyInfo.cache
+A:\projects\OnlinePatAdoptionSystem\obj\Debug\net8.0\OnlinePetAdoption.RazorAssemblyInfo.cs

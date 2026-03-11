@@ -1,0 +1,163 @@
+@model OnlinePetAdoption.Models.ViewModels.DashboardViewModel
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<OnlinePetAdoption.Models.ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Dashboard";
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Dashboard</h1>
+        <p>Welcome back, @user?.Name!</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+    
+    @if (User.IsInRole("Admin"))
+    {
+        <h4 class="mb-4">Admin Overview</h4>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3>@Model.TotalPets</h3>
+                    <p>Total Pets</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>@Model.AvailablePets</h3>
+                    <p>Available</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>@Model.TotalUsers</h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>@Model.PendingRequests</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>@Model.AdoptedPets</h3>
+                    <p>Pets Adopted</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3>@Model.ApprovedRequests</h3>
+                    <p>Approved Requests</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a asp-controller="Categories" asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-cog me-2"></i> Manage Categories
+            </a>
+        </div>
+    }
+    else if (User.IsInRole("Shelter"))
+    {
+        <h4 class="mb-4">Shelter Overview</h4>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <h3>@Model.MyPets</h3>
+                    <p>My Pets</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>@Model.TotalRequests</h3>
+                    <p>Total Requests</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>@Model.PendingRequests</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a asp-controller="Pets" asp-action="Create" class="btn btn-primary">
+                <i class="fas fa-plus me-2"></i> Add New Pet
+            </a>
+            <a asp-controller="Adoption" asp-action="Requests" class="btn btn-outline-primary ms-2">
+                <i class="fas fa-file-alt me-2"></i> View Requests
+            </a>
+        </div>
+    }
+    else
+    {
+        <h4 class="mb-4">My Activity</h4>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>@Model.MyRequests</h3>
+                    <p>My Adoption Requests</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a asp-controller="Pets" asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-search me-2"></i> Browse Pets
+            </a>
+            <a asp-controller="Adoption" asp-action="MyRequests" class="btn btn-outline-primary ms-2">
+                <i class="fas fa-list me-2"></i> My Requests
+            </a>
+            <a asp-controller="Pets" asp-action="Favorites" class="btn btn-outline-primary ms-2">
+                <i class="fas fa-heart me-2"></i> Favorites
+            </a>
+        </div>
+    }
+</div>

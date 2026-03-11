@@ -1,0 +1,85 @@
+@model OnlinePetAdoption.Models.ViewModels.AdoptionRequestViewModel
+
+@{
+    ViewData["Title"] = "Adopt " + Model.PetName;
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="form-container" style="max-width: 100%;">
+                <h2><i class="fas fa-hand-holding-heart me-2"></i>Adoption Application</h2>
+                <p class="text-muted">Please fill out this form to apply for adopting @Model.PetName</p>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            @if (!string.IsNullOrEmpty(Model.PetImage))
+                            {
+                                <img src="@Model.PetImage" alt="@Model.PetName" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                            }
+                            <div class="ms-3">
+                                <h5 class="mb-1">@Model.PetName</h5>
+                                <p class="text-muted mb-0">Adoption Request</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <form asp-action="Apply" method="post">
+                    <input type="hidden" asp-for="PetId">
+                    
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label">Full Name *</label>
+                        <input asp-for="FullName" class="form-control" placeholder="Enter your full name">
+                        <span asp-validation-for="FullName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Phone" class="form-label">Phone Number *</label>
+                        <input asp-for="Phone" class="form-control" placeholder="Enter your phone number">
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Address" class="form-label">Address *</label>
+                        <textarea asp-for="Address" class="form-control" rows="2" placeholder="Enter your full address"></textarea>
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="LivingSituation" class="form-label">Living Situation *</label>
+                        <select asp-for="LivingSituation" class="form-select">
+                            <option value="">Select your living situation</option>
+                            <option value="House with yard">House with yard</option>
+                            <option value="House without yard">House without yard</option>
+                            <option value="Apartment">Apartment</option>
+                            <option value="Condo">Condo</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span asp-validation-for="LivingSituation" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input asp-for="HasPreviousPetExperience" class="form-check-input">
+                        <label asp-for="HasPreviousPetExperience" class="form-check-label">I have previous pet ownership experience</label>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="ReasonForAdoption" class="form-label">Why do you want to adopt?</label>
+                        <textarea asp-for="ReasonForAdoption" class="form-control" rows="3" placeholder="Tell us why you'd be a great pet owner"></textarea>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn-gradient flex-grow-1">
+                            <i class="fas fa-paper-plane me-2"></i> Submit Application
+                        </button>
+                        <a asp-controller="Pets" asp-action="Details" asp-route-id="@Model.PetId" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

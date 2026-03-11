@@ -1,0 +1,44 @@
+@model OnlinePetAdoption.Models.Category
+
+@{
+    ViewData["Title"] = "Add Category";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="form-container">
+                <h2><i class="fas fa-plus me-2"></i>Add Category</h2>
+                
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label asp-for="CategoryName" class="form-label">Category Name *</label>
+                        <input asp-for="CategoryName" class="form-control" placeholder="e.g., Dog, Cat, Bird">
+                        <span asp-validation-for="CategoryName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="2" placeholder="Brief description"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Icon" class="form-label">Icon (Font Awesome class)</label>
+                        <input asp-for="Icon" class="form-control" placeholder="e.g., fa-dog">
+                        <small class="text-muted">Use Font Awesome 6 class names</small>
+                    </div>
+                    
+                    <button type="submit" class="btn-gradient">
+                        <i class="fas fa-save me-2"></i> Add Category
+                    </button>
+                </form>
+                
+                <div class="mt-4">
+                    <a asp-controller="Categories" asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i> Back to Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

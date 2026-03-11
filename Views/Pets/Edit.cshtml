@@ -1,0 +1,126 @@
+@model OnlinePetAdoption.Models.ViewModels.PetViewModel
+
+@{
+    ViewData["Title"] = "Edit Pet";
+}
+
+<div class="page-header">
+    <div class="container">
+        <h1>Edit Pet</h1>
+        <p>Update pet information</p>
+    </div>
+</div>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="form-container" style="max-width: 100%;">
+                <h2>Pet Information</h2>
+                
+                @if (!string.IsNullOrEmpty(Model.ExistingImagePath))
+                {
+                    <div class="mb-4 text-center">
+                        <img src="@Model.ExistingImagePath" alt="Current Image" style="max-width: 200px; border-radius: 10px;">
+                        <p class="text-muted mt-2">Current image</p>
+                    </div>
+                }
+                
+                <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="PetId">
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="PetName" class="form-label">Pet Name *</label>
+                                <input asp-for="PetName" class="form-control">
+                                <span asp-validation-for="PetName" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="CategoryId" class="form-label">Category *</label>
+                                <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select">
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="Breed" class="form-label">Breed</label>
+                                <input asp-for="Breed" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="Age" class="form-label">Age (months) *</label>
+                                <input asp-for="Age" class="form-control" type="number" min="1">
+                                <span asp-validation-for="Age" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="Gender" class="form-label">Gender *</label>
+                                <select asp-for="Gender" class="form-select">
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="VaccinationStatus" class="form-label">Vaccination Status</label>
+                                <select asp-for="VaccinationStatus" class="form-select">
+                                    <option value="Vaccinated">Vaccinated</option>
+                                    <option value="Partially Vaccinated">Partially Vaccinated</option>
+                                    <option value="Not Vaccinated">Not Vaccinated</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Location" class="form-label">Location *</label>
+                        <input asp-for="Location" class="form-control">
+                        <span asp-validation-for="Location" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Status" class="form-label">Status</label>
+                        <select asp-for="Status" class="form-select">
+                            <option value="Available">Available</option>
+                            <option value="Adopted">Adopted</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="Image" class="form-label">Change Image</label>
+                        <input asp-for="Image" class="form-control" type="file" accept="image/*">
+                        <small class="text-muted">Leave empty to keep current image</small>
+                    </div>
+                    
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn-gradient flex-grow-1">
+                            <i class="fas fa-save me-2"></i> Update Pet
+                        </button>
+                        <a asp-controller="Pets" asp-action="MyPets" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

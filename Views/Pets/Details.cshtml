@@ -1,0 +1,99 @@
+@model OnlinePetAdoption.Models.Pet
+
+@{
+    ViewData["Title"] = Model.PetName;
+    var isFavorite = ViewBag.IsFavorite;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <img src="@Model.ImagePath" alt="@Model.PetName" class="pet-details-image">
+            }
+            else
+            {
+                <div class="pet-image-placeholder large">
+                    <i class="fas fa-paw"></i>
+                </div>
+            }
+        </div>
+        
+        <div class="col-lg-6">
+            <div class="pet-details-card">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h2>@Model.PetName</h2>
+                        <p class="text-muted mb-0">@Model.Breed</p>
+                    </div>
+                    <span class="badge-@(Model.Status == "Available" ? "available" : "adopted")">@Model.Status</span>
+                </div>
+                
+                <div class="pet-meta">
+                    <span><i class="fas fa-th"></i> @Model.Category?.CategoryName</span>
+                    <span><i class="fas fa-birthday-cake"></i> @(Model.Age) months old</span>
+                    <span><i class="fas fa-@(Model.Gender == "Male" ? "mars" : "venus")"></i> @Model.Gender</span>
+                </div>
+                
+                <div class="pet-meta">
+                    <span><i class="fas fa-syringe"></i> @Model.VaccinationStatus</span>
+                    <span><i class="fas fa-map-marker-alt"></i> @Model.Location</span>
+                </div>
+                
+                <h5>About @Model.PetName</h5>
+                <p class="pet-description">@Model.Description</p>
+                
+                <div class="d-flex gap-3 mt-4">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        @if (isFavorite != null && (bool)isFavorite)
+                        {
+                            <a asp-controller="Pets" asp-action="ToggleFavorite" asp-route-id="@Model.PetId" class="btn btn-outline-danger">
+                                <i class="fas fa-heart me-2"></i> Remove from Favorites
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Pets" asp-action="ToggleFavorite" asp-route-id="@Model.PetId" class="btn btn-outline-primary">
+                                <i class="far fa-heart me-2"></i> Add to Favorites
+                            </a>
+                        }
+                        
+                        @if (Model.Status == "Available")
+                        {
+                            <a asp-controller="Adoption" asp-action="Apply" asp-route-petId="@Model.PetId" class="btn btn-primary">
+                                <i class="fas fa-hand-holding-heart me-2"></i> Adopt Me
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i> Login to Adopt
+                        </a>
+                    }
+                </div>
+                
+                <hr class="my-4">
+                
+                <div class="row">
+                    <div class="col-6">
+                        <p class="text-muted mb-1">Listed by</p>
+                        <p class="fw-bold">@Model.Owner?.Name</p>
+                    </div>
+                    <div class="col-6">
+                        <p class="text-muted mb-1">Listed on</p>
+                        <p class="fw-bold">@Model.CreatedAt.ToString("MMM dd, yyyy")</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="mt-4">
+        <a asp-controller="Pets" asp-action="Index" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left me-2"></i> Back to Pets
+        </a>
+    </div>
+</div>
